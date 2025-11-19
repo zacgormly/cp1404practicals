@@ -1,10 +1,12 @@
 """Band example with list of musicians."""
+
 from band import Band
 from musician import Musician
 from guitar import Guitar
 
 
 def main():
+    """Simulate Band Performance."""
     band = Band("Extreme")
     nuno = Musician("Nuno Bettencourt")
     nuno.add(Guitar("Washburn N4", 1990, 2499.95))
@@ -20,7 +22,7 @@ def main():
     print("band (str)")
     print(band)
     print("band.play()")
-    print(band.play())
+    band.play()
 
 
 main()
