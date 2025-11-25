@@ -9,7 +9,7 @@ from prac_06.car import Car
 
 def repeat_string(s, n):
     """Repeat string s, n times, with spaces in between."""
-    return s * n
+    return " ".join([s] * n)
 
 
 def is_long_word(word, length=5):
@@ -22,7 +22,25 @@ def is_long_word(word, length=5):
     >>> is_long_word("Python", 6)
     True
     """
-    return len(word) > length
+    return len(word) >= length
+
+
+def format_as_sentence(phrase):
+    """
+    Format a phrase as a proper sentence with a capital letter and full stop.
+    >>> format_as_sentence('hello')
+    'Hello.'
+    >>> format_as_sentence('It is an ex parrot.')
+    'It is an ex parrot.'
+    >>> format_as_sentence('3 bare bears!')
+    '3 bare bears.'
+    """
+    sentence = phrase[0].upper() + phrase[1:]  # Capitalise first letter
+    if sentence[-1] != ".":
+        if sentence[-1] in "!?":  # If ends with other punctuation, remove
+            sentence = sentence[:-1]
+        sentence += "."  # Add full stop
+    return sentence
 
 
 def run_tests():
@@ -46,13 +64,16 @@ def run_tests():
     # using the value passed in or the default
     # You should test both of these
     car = Car(fuel=10)
+    assert car.fuel == 10, "Car does not set fuel correctly"
+    car = Car()
+    assert car.fuel == 0, "Car does not set default fuel correctly"
 
 
 run_tests()
 
 # TODO: 3. Uncomment the following line and run the doctests
 # (PyCharm may see your >>> doctest comments and run doctests anyway.)
-# doctest.testmod()
+doctest.testmod()
 
 # TODO: 4. Fix the failing is_long_word function
 # (Don't change the tests, change the function!)
